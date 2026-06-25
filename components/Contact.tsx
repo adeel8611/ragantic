@@ -1,72 +1,28 @@
 "use client";
 
-import { useState } from "react";
-import { CONTACT_FORM_ACCESS_KEY } from "@/lib/site";
 import { IconClock, IconMail } from "./icons";
 
-type Status = "idle" | "submitting" | "success" | "error";
+// Opens the visitor's own email app with the message prefilled — no backend,
+// no key, nothing to block. They hit send from their inbox.
+const TO = "adeelejaz8686@gmail.com";
 
-const budgets = ["$10K–25K", "$25K–50K", "$50K–100K", "$100K+"];
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  const fd = new FormData(e.currentTarget);
+  const get = (k: string) => (fd.get(k) ?? "").toString().trim();
 
-// Validate on the client (static hosting has no server). Mirrors the old
-// /api/contact checks so the accessible error message is unchanged.
-function validate(d: Record<string, string>): string[] {
-  const errors: string[] = [];
-  if ((d.name ?? "").trim().length < 2) errors.push("name");
-  if (!EMAIL.test((d.email ?? "").trim())) errors.push("email");
-  if ((d.details ?? "").trim().length < 10) errors.push("details");
-  if (!budgets.includes((d.budget ?? "").trim())) errors.push("budget");
-  return errors;
+  const subject = get("subject") || "New project inquiry — RagenticStack";
+  const lines = [`Name: ${get("name")}`, `Email: ${get("email")}`];
+  if (get("company")) lines.push(`Company: ${get("company")}`);
+  lines.push("", get("details"));
+  const body = lines.join("\n");
+
+  window.location.href = `mailto:${TO}?subject=${encodeURIComponent(
+    subject,
+  )}&body=${encodeURIComponent(body)}`;
 }
 
 export default function Contact() {
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string>("");
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    const data = Object.fromEntries(
-      new FormData(form).entries(),
-    ) as Record<string, string>;
-
-    const errors = validate(data);
-    if (errors.length) {
-      setStatus("error");
-      setError(`Please check: ${errors.join(", ")}.`);
-      return;
-    }
-
-    setStatus("submitting");
-    setError("");
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: CONTACT_FORM_ACCESS_KEY,
-          subject: "New lead from the RagenticStack website",
-          ...data,
-        }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok || !body.success) {
-        throw new Error(body.message || "Something went wrong. Please try again.");
-      }
-      setStatus("success");
-      form.reset();
-    } catch (err) {
-      setStatus("error");
-      setError(err instanceof Error ? err.message : "Please try again.");
-    }
-  }
-
   return (
     <section id="contact" className="bg-primary py-section">
       <div className="container-content grid gap-14 lg:grid-cols-2">
@@ -108,104 +64,42 @@ export default function Contact() {
 
         {/* Right — form */}
         <div className="rounded-card border border-border-dark bg-secondary p-7 sm:p-9">
-          {status === "success" ? (
-            <div
-              role="status"
-              className="flex h-full min-h-[320px] flex-col items-center justify-center text-center"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-success/15 text-success">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="m5 12 4 4 10-10" />
-                </svg>
-              </span>
-              <p className="mt-5 font-display text-lg font-semibold text-text-invert">
-                Thank you — we&apos;ll be in touch within one business day
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} className="space-y-5" noValidate>
-              <Field label="Name" name="name" autoComplete="name" required />
-              <Field
-                label="Email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-              />
-              <Field
-                label="Company"
-                name="company"
-                autoComplete="organization"
-              />
+          <form onSubmit={onSubmit} className="space-y-5">
+            <Field label="Name" name="name" autoComplete="name" required />
+            <Field
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+            />
+            <Field label="Company" name="company" autoComplete="organization" />
+            <Field label="Subject" name="subject" required />
 
-              <div>
-                <label
-                  htmlFor="details"
-                  className="mb-1.5 block text-sm font-medium text-text-invert"
-                >
-                  Project Details
-                </label>
-                <textarea
-                  id="details"
-                  name="details"
-                  rows={4}
-                  required
-                  className="w-full rounded-btn border border-border-dark bg-primary px-3.5 py-2.5 text-sm text-text-invert placeholder:text-muted/60 focus:border-accent focus:outline-none"
-                  placeholder="What are you trying to build?"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="budget"
-                  className="mb-1.5 block text-sm font-medium text-text-invert"
-                >
-                  Budget Range
-                </label>
-                <select
-                  id="budget"
-                  name="budget"
-                  required
-                  defaultValue=""
-                  className="w-full rounded-btn border border-border-dark bg-primary px-3.5 py-2.5 text-sm text-text-invert focus:border-accent focus:outline-none"
-                >
-                  <option value="" disabled>
-                    Select a range
-                  </option>
-                  {budgets.map((b) => (
-                    <option key={b} value={b}>
-                      {b}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {status === "error" && (
-                <p role="alert" className="text-sm text-red-400">
-                  {error}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="inline-flex h-12 w-full items-center justify-center rounded-btn bg-accent px-6 text-sm font-semibold text-white shadow-blue-cta transition-colors hover:bg-accent-hover disabled:opacity-60"
+            <div>
+              <label
+                htmlFor="details"
+                className="mb-1.5 block text-sm font-medium text-text-invert"
               >
-                {status === "submitting"
-                  ? "Sending…"
-                  : "Schedule Consultation"}
-              </button>
-            </form>
-          )}
+                Message
+              </label>
+              <textarea
+                id="details"
+                name="details"
+                rows={4}
+                required
+                className="w-full rounded-btn border border-border-dark bg-primary px-3.5 py-2.5 text-sm text-text-invert placeholder:text-muted/60 focus:border-accent focus:outline-none"
+                placeholder="What are you trying to build?"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex h-12 w-full items-center justify-center rounded-btn bg-accent px-6 text-sm font-semibold text-white shadow-blue-cta transition-colors hover:bg-accent-hover"
+            >
+              Send Mail
+            </button>
+          </form>
         </div>
       </div>
     </section>

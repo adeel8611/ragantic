@@ -44,9 +44,24 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-8px)" },
         },
+        drift: {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(40px, -30px) scale(1.12)" },
+        },
+        "drift-alt": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(-35px, 25px) scale(1.08)" },
+        },
+        "pulse-soft": {
+          "0%, 100%": { opacity: "0.5" },
+          "50%": { opacity: "0.9" },
+        },
       },
       animation: {
         float: "float 6s ease-in-out infinite",
+        drift: "drift 16s ease-in-out infinite",
+        "drift-alt": "drift-alt 20s ease-in-out infinite",
+        "pulse-soft": "pulse-soft 8s ease-in-out infinite",
       },
     },
   },

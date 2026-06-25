@@ -9,11 +9,6 @@ export const SITE_DESCRIPTION =
 
 export const CONTACT_EMAIL = "hello@ragenticstack.com";
 
-// ponytail: contact form backend for static hosting (no server / API route).
-// Get a free access key at https://web3forms.com (paste your email, it mails
-// you the key), then replace the value below. Submissions are emailed to you.
-export const CONTACT_FORM_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
-
 // ponytail: replace these with your real profile URLs before launch.
 // Used by the footer and the JSON-LD sameAs list — single source of truth.
 export const SOCIAL_LINKS = [

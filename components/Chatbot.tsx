@@ -112,17 +112,24 @@ export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [msgs, setMsgs] = useState<Msg[]>([{ role: "bot", text: GREETING }]);
+  const [typing, setTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-  }, [msgs, open]);
+  }, [msgs, typing, open]);
 
   function send(text: string) {
     const t = text.trim();
-    if (!t) return;
+    if (!t || typing) return;
     setInput("");
-    setMsgs((m) => [...m, { role: "user", text: t }, { role: "bot", text: respond(t) }]);
+    setMsgs((m) => [...m, { role: "user", text: t }]);
+    setTyping(true);
+    // Brief pause + typing indicator so replies don't feel canned.
+    setTimeout(() => {
+      setMsgs((m) => [...m, { role: "bot", text: respond(t) }]);
+      setTyping(false);
+    }, 1000);
   }
 
   return (
@@ -175,6 +182,20 @@ export default function Chatbot() {
                 </p>
               </div>
             ))}
+
+            {typing && (
+              <div className="flex justify-start">
+                <p className="flex items-center gap-1 rounded-2xl rounded-bl-sm border border-border bg-white px-3.5 py-3">
+                  {[0, 150, 300].map((d) => (
+                    <span
+                      key={d}
+                      className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"
+                      style={{ animationDelay: `${d}ms` }}
+                    />
+                  ))}
+                </p>
+              </div>
+            )}
 
             {msgs.length === 1 && (
               <div className="flex flex-wrap gap-2 pt-1">
