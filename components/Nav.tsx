@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Logo from "./Logo";
+import { CALENDAR_BOOKING_URL } from "@/lib/site";
 
 const links = [
   { label: "Services", href: "/#services" },
@@ -24,7 +25,7 @@ export default function Nav() {
       }}
     >
       <nav className="container-content flex h-[68px] items-center justify-between gap-6">
-        <a href="/" aria-label="RagenticStack home" onClick={() => setOpen(false)}>
+        <a href="/" aria-label="ReganticStack home" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 

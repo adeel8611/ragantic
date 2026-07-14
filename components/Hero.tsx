@@ -1,6 +1,7 @@
 import Reveal from "./Reveal";
 import DashboardCard from "./DashboardCard";
 import { IconBolt, IconBrain, IconCheck } from "./icons";
+import { CALENDAR_BOOKING_URL } from "@/lib/site";
 
 const trust = [
   { icon: IconCheck, text: "50+ Projects delivered" },

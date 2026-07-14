@@ -1,18 +1,19 @@
-# RagenticStack — Knowledge Base
+# ReganticStack — Knowledge Base
 
 > Single source of truth for the site assistant (`components/Chatbot.tsx`) and the
 > future RAG layer. Keep facts here in sync with the live site. When the chatbot
 > moves to an LLM/RAG backend, feed this file as the grounding context and keep
-> the governance rule: **answer only about RagenticStack; refuse off-topic.**
+> the governance rule: **answer only about ReganticStack; refuse off-topic.**
 
 ## Company
 
-- **Name:** RagenticStack
+- **Name:** ReganticStack
 - **What we are:** An AI & software engineering studio building intelligent systems that scale with serious companies — RAG systems, LLM applications, AI agents, workflow automation, and enterprise software that drives measurable growth.
-- **Contact email:** hello@ragenticstack.com
+- **Contact email:** hello@reganticstack.com
 - **Response time:** Within one business day.
 - **Hours:** Mon–Fri, 9:00–18:00.
-- **Primary CTA:** "Book Consultation" / "Schedule Consultation" via the contact form on the homepage (`/#contact`).
+- **Primary CTA:** "Book Consultation" — redirects to contact section on homepage.
+- **Calendar Link:** https://cal.com/reganticstack/20-min-fit-call
 
 ## Services (six areas)
 
@@ -36,13 +37,13 @@
 
 ## Case Studies (with metrics)
 
-| Case Study | Metric | Result |
-|---|---|---|
-| **Customer Support Automation** (RAG support agent) | **72%** | Reduction in support response times |
-| **AI Receptionist** (voice agent: answers calls, books appointments, routes urgent cases 24/7) | **89%** | Inbound calls handled without staff |
-| **Lead Hunting System** (discovers, enriches, scores leads; drafts outreach) | **5x** | More qualified pipeline, fully automated |
-| **Smart HR** (onboarding, leave, documents, reviews in one portal) | **60%** | Less time spent on HR admin |
-| **AI Chatbot** (on-brand site assistant; qualifies visitors, hands warm leads to sales) | **3.4x** | Increase in qualified leads from the site |
+| Case Study | Metric | Result | Context |
+|---|---|---|---|
+| **Customer Support Automation** (RAG support agent) | **72%** | Reduction in support response times | AI support agent, Northbeam Logistics, 2025 |
+| **AI Receptionist** (voice agent: answers calls, books appointments, routes urgent cases 24/7) | **89%** | Inbound calls handled without staff | Voice AI Receptionist, HealthFlow Clinic, 2025 |
+| **Lead Hunting System** (discovers, enriches, scores leads; drafts outreach) | **5x** | More qualified pipeline, fully automated | Lead pipeline agent, Growth Apex Agency, 2025 |
+| **Smart HR** (onboarding, leave, documents, reviews in one portal) | **60%** | Less time spent on HR admin | Employee management portal, Apex Fintech, 2025 |
+| **AI Chatbot** (on-brand site assistant; qualifies visitors, hands warm leads to sales) | **3.4x** | Increase in qualified leads from the site | Custom site assistant, Apex Retail Corp, 2025 |
 
 Full numbers live on the Case Studies page (`/case-studies`).
 
@@ -54,15 +55,15 @@ Full numbers live on the Case Studies page (`/case-studies`).
 
 ## How to get started
 
-1. Use the contact form on the homepage (look for "Book Consultation"), or email **hello@ragenticstack.com**.
-2. Provide: name, email, project details, budget range.
+1. Book a 20-minute call directly via our calendar booking link (https://cal.com/reganticstack/20-min-fit-call), or email **hello@reganticstack.com**.
+2. Alternatively, submit your enquiry details using our website contact form.
 3. We reply within one business day with a technical point of view — not a sales pitch.
 
 ## Assistant governance
 
-- Answer **only** about RagenticStack's services, solutions, case studies, pricing, and contact.
-- Off-topic questions: politely refuse and offer to connect via the contact form.
-- For anything requiring a human, point to the contact form / email above.
+- Answer **only** about ReganticStack's services, solutions, case studies, pricing, and contact.
+- Off-topic questions: politely refuse and offer to connect via the contact form or email.
+- For anything requiring a human, point to the calendar link, contact form, or email above.
 
 <!-- ponytail: RAG is the planned next step. Until then, components/Chatbot.tsx
      mirrors this file as hardcoded keyword topics. Edit BOTH when facts change,

@@ -4,7 +4,7 @@ import LegalPage from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How RagenticStack collects, uses, and protects the information you share with us.",
+    "How Reganticstack collects, uses, and protects the information you share with us.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" updated="June 21, 2026">
       <p>
-        This Privacy Policy explains how RagenticStack (&ldquo;we&rdquo;,
+        This Privacy Policy explains how Reganticstack (&ldquo;we&rdquo;,
         &ldquo;us&rdquo;) collects, uses, and protects information when you
         visit our website or contact us. By using this site you agree to the
         practices described here.
@@ -62,13 +62,13 @@ export default function PrivacyPage() {
       <p>
         You may request access to, correction of, or deletion of the personal
         information we hold about you. To make a request, email us at{" "}
-        <a href="mailto:hello@ragenticstack.com">hello@ragenticstack.com</a>.
+        <a href="mailto:hello@reganticstack.net">hello@reganticstack.net</a>.
       </p>
 
       <h2>Contact</h2>
       <p>
         Questions about this policy? Reach us at{" "}
-        <a href="mailto:hello@ragenticstack.com">hello@ragenticstack.com</a>.
+        <a href="mailto:hello@reganticstack.net">hello@reganticstack.net</a>.
       </p>
     </LegalPage>
   );

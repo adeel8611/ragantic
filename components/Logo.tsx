@@ -9,7 +9,7 @@ export default function Logo({ invert = false }: { invert?: boolean }) {
           invert ? "text-text-invert" : "text-primary"
         }`}
       >
-        RagenticStack
+        ReganticStack
       </span>
     </span>
   );

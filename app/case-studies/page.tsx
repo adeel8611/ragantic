@@ -5,15 +5,16 @@ import Reveal from "@/components/Reveal";
 import ProjectVisual from "@/components/ProjectVisual";
 import { IconArrow, IconCheck } from "@/components/icons";
 import { caseStudies } from "@/lib/caseStudies";
+import { CALENDAR_BOOKING_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Real AI and automation systems RagenticStack has shipped: customer support automation, an AI receptionist, an AI chatbot, lead generation automation, and HR software — with measurable results.",
+    "Real AI and automation systems Reganticstack has shipped: customer support automation, an AI receptionist, an AI chatbot, lead generation automation, and HR software — with measurable results.",
   alternates: { canonical: "/case-studies" },
   openGraph: {
     type: "article",
-    title: "Case Studies | RagenticStack",
+    title: "Case Studies | Reganticstack",
     description:
       "AI and automation systems we've shipped — support automation, an AI receptionist, chatbots, lead hunting, and HR software, with measurable results.",
   },
@@ -52,9 +53,9 @@ export default function CaseStudiesPage() {
             {caseStudies.map((cs, i) => (
               <Reveal key={cs.slug}>
                 <article
-                  className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${
-                    i % 2 === 1 ? "lg:[&>div:first-child]:order-2" : ""
-                  }`}
+                  id={cs.slug}
+                  className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 scroll-mt-24 ${i % 2 === 1 ? "lg:[&>div:first-child]:order-2" : ""
+                    }`}
                 >
                   <div>
                     <ProjectVisual kind={cs.visual} />
@@ -75,9 +76,14 @@ export default function CaseStudiesPage() {
                       <span className="font-display text-[clamp(2.5rem,6vw,3.5rem)] font-bold leading-none tracking-[-0.03em] text-accent">
                         {cs.metric}
                       </span>
-                      <span className="text-sm text-slate-600">
-                        {cs.metricLabel}
-                      </span>
+                      <div>
+                        <span className="block text-sm font-semibold text-slate-600">
+                          {cs.metricLabel}
+                        </span>
+                        <span className="block text-xs text-slate-400 mt-0.5 font-medium">
+                          Context: {cs.clientContext}
+                        </span>
+                      </div>
                     </div>
 
                     <ul className="mt-6 space-y-3">
@@ -124,7 +130,7 @@ export default function CaseStudiesPage() {
                 href="/#contact"
                 className="mt-8 inline-flex h-12 items-center gap-2 rounded-btn bg-accent px-6 text-sm font-semibold text-white shadow-blue-cta transition-colors hover:bg-accent-hover"
               >
-                Book a consultation
+                Book Consultation
                 <IconArrow className="h-4 w-4" />
               </a>
             </Reveal>

@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border-dark pt-6 text-sm sm:flex-row sm:items-center">
-          <p>© 2026 RagenticStack. All rights reserved.</p>
+          <p>© 2026 ReganticStack. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="/privacy" className="transition-colors hover:text-text-invert">
               Privacy

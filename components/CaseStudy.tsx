@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import ProjectVisual from "./ProjectVisual";
@@ -25,8 +26,11 @@ export default function CaseStudy() {
               <p className="mt-6 font-display text-[clamp(3.5rem,9vw,5.25rem)] font-bold leading-none tracking-[-0.03em] text-accent">
                 {featuredCaseStudy.metric}
               </p>
-              <p className="mt-3 text-base text-slate-600">
+              <p className="mt-3 text-base text-slate-600 font-semibold">
                 {featuredCaseStudy.metricLabel}
+              </p>
+              <p className="mt-1 text-xs text-slate-400 font-medium">
+                Context: {featuredCaseStudy.clientContext}
               </p>
 
               <div className="mt-8">
@@ -71,32 +75,37 @@ export default function CaseStudy() {
         <div className="mt-8 grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
           {others.map((cs, i) => (
             <Reveal key={cs.slug} delay={(i % 3) * 0.08}>
-              <article className="flex h-full flex-col rounded-card border border-border bg-white p-5 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-card">
-                <ProjectVisual kind={cs.visual} />
-                <div className="mt-5 flex items-baseline gap-3">
-                  <span className="font-display text-2xl font-bold tracking-tight text-accent">
-                    {cs.metric}
-                  </span>
-                  <span className="font-display text-base font-semibold text-primary">
-                    {cs.title}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {cs.metricLabel}
-                </p>
-              </article>
+              <Link href={`/case-studies#${cs.slug}`} className="block h-full">
+                <article className="flex h-full flex-col rounded-card border border-border bg-white p-5 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-card">
+                  <ProjectVisual kind={cs.visual} />
+                  <div className="mt-5 flex items-baseline gap-3">
+                    <span className="font-display text-2xl font-bold tracking-tight text-accent">
+                      {cs.metric}
+                    </span>
+                    <span className="font-display text-base font-semibold text-primary">
+                      {cs.title}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {cs.metricLabel}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-400 font-medium">
+                    Context: {cs.clientContext}
+                  </p>
+                </article>
+              </Link>
             </Reveal>
           ))}
         </div>
 
         <div className="mt-10 text-center">
-          <a
+          <Link
             href="/case-studies"
             className="inline-flex h-12 items-center gap-2 rounded-btn border border-border bg-white px-6 text-sm font-semibold text-primary transition-colors hover:border-slate-400"
           >
             View all case studies
             <IconArrow className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

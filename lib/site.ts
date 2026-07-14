@@ -1,20 +1,22 @@
 // ponytail: change to your real domain before launch — drives canonical URLs,
 // sitemap, robots, and Open Graph tags.
-export const SITE_URL = "https://ragenticstack.com";
+export const SITE_URL = "https://reganticstack.com";
 
-export const SITE_NAME = "RagenticStack";
+export const SITE_NAME = "ReganticStack";
 
 export const SITE_DESCRIPTION =
-  "RagenticStack is an AI & software engineering studio building RAG systems, LLM applications, AI agents, workflow automation, and enterprise software that drives measurable growth.";
+  "ReganticStack is an AI & software engineering studio building RAG systems, LLM applications, AI agents, workflow automation, and enterprise software that drives measurable growth.";
 
-export const CONTACT_EMAIL = "hello@ragenticstack.com";
+export const CONTACT_EMAIL = "hello@reganticstack.com";
+
+export const CALENDAR_BOOKING_URL = "https://cal.com/reganticstack/20-min-fit-call";
 
 // ponytail: replace these with your real profile URLs before launch.
 // Used by the footer and the JSON-LD sameAs list — single source of truth.
 export const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/ragenticstack" },
-  { label: "GitHub", href: "https://github.com/ragenticstack" },
-  { label: "X", href: "https://x.com/ragenticstack" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/reganticstack" },
+  { label: "GitHub", href: "https://github.com/ReganticStack" },
+  { label: "X", href: "https://x.com/reganticstack" },
 ];
 
 // Reused in metadata and JSON-LD structured data.

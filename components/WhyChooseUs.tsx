@@ -25,7 +25,7 @@ export default function WhyChooseUs() {
     <section id="why" className="bg-white py-section">
       <div className="container-content">
         <SectionHeading
-          eyebrow="Why RagenticStack"
+          eyebrow="Why ReganticStack"
           title="Built by engineers who ship"
         />
 

@@ -21,8 +21,8 @@ const interTight = Inter_Tight({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "RagenticStack — AI Development & Automation Studio",
-    template: "%s | RagenticStack",
+    default: "Reganticstack — AI Development & Automation Studio",
+    template: "%s | Reganticstack",
   },
   description: SITE_DESCRIPTION,
   keywords: KEYWORDS,
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "RagenticStack — AI Development & Automation Studio",
+    title: "Reganticstack — AI Development & Automation Studio",
     description: SITE_DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RagenticStack — AI Development & Automation Studio",
+    title: "Reganticstack — AI Development & Automation Studio",
     description: SITE_DESCRIPTION,
   },
   robots: {

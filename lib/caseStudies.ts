@@ -11,6 +11,7 @@ export type CaseStudy = {
   title: string;
   metric: string;
   metricLabel: string;
+  clientContext: string;
   summary: string;
   implemented: string[];
   results: { title: string; body: string }[];
@@ -25,6 +26,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Customer Support Automation",
     metric: "72%",
     metricLabel: "Reduction in support response times",
+    clientContext: "AI support agent, Northbeam Logistics, 2025",
     summary:
       "A RAG-grounded support agent that answers common tickets instantly and escalates the rest with full context.",
     implemented: ["RAG Knowledge System", "AI Agent", "Workflow Automation"],
@@ -42,6 +44,7 @@ export const caseStudies: CaseStudy[] = [
     title: "AI Receptionist",
     metric: "89%",
     metricLabel: "Inbound calls handled without staff",
+    clientContext: "Voice AI Receptionist, HealthFlow Clinic, 2025",
     summary:
       "A voice agent that answers calls, books appointments, and routes urgent cases — around the clock, with no hold music.",
     implemented: ["Voice Agent", "Calendar Integration", "Call Routing"],
@@ -58,6 +61,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Lead Hunting System",
     metric: "5x",
     metricLabel: "More qualified pipeline, fully automated",
+    clientContext: "Lead pipeline agent, Growth Apex Agency, 2025",
     summary:
       "A multi-platform engine that discovers, enriches, and scores leads across channels, then drafts personalized outreach.",
     implemented: ["Multi-platform Scraping", "Enrichment", "AI Scoring", "Outreach Drafts"],
@@ -74,6 +78,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Smart HR",
     metric: "60%",
     metricLabel: "Less time spent on HR admin",
+    clientContext: "Employee management portal, Apex Fintech, 2025",
     summary:
       "An HR management platform unifying onboarding, leave, documents, and reviews behind one role-aware portal.",
     implemented: ["HR Platform", "Document Intelligence", "Workflow Automation"],
@@ -90,6 +95,7 @@ export const caseStudies: CaseStudy[] = [
     title: "AI Chatbot",
     metric: "3.4x",
     metricLabel: "Increase in qualified leads from the site",
+    clientContext: "Custom site assistant, Apex Retail Corp, 2025",
     summary:
       "An on-brand website assistant that answers product questions, qualifies visitors, and hands warm leads to sales.",
     implemented: ["Custom Chatbot", "Knowledge Base", "CRM Sync"],

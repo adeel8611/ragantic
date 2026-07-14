@@ -28,17 +28,17 @@ export default function Process() {
           <ol className="relative grid gap-10 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))]">
             {steps.map(({ n, title, body }, i) => (
               <Reveal key={n} delay={i * 0.08}>
-                <li className="flex flex-col items-start">
+                <li className="flex flex-col items-start w-full">
                   <span
-                    className={`flex h-12 w-12 items-center justify-center rounded-xl font-display text-base font-bold text-white ${
-                      n === "05" ? "bg-accent" : "bg-primary"
-                    }`}
+                    className="flex h-12 w-12 items-center justify-center rounded-xl font-display text-base font-bold text-white bg-primary"
                   >
                     {n}
                   </span>
-                  <h3 className="mt-5 font-display text-base font-semibold text-primary">
-                    {title}
-                  </h3>
+                  <div className="mt-5 flex items-center justify-between w-full gap-2">
+                    <h3 className="font-display text-base font-semibold text-primary">
+                      {title}
+                    </h3>
+                  </div>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {body}
                   </p>
